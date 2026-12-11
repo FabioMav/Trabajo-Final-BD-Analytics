@@ -1,0 +1,66 @@
+name: CI/CD - Precios de vitaminas (Farmacorp vs. Hipermaxi)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Pruebas del validador
+        run: python -m unittest discover -s tests -v
+
+      - name: Validar el lote de entrada
+        run: python src/validar.py datos/lote
+
+      - name: Procesar el lote y aplicar el modelo guardado
+        run: python src/procesar.py datos/lote public
+
+      - name: Monitoreo con Evidently (referencia vs. lote)
+        run: python src/monitoreo.py datos/referencia datos/lote public
+
+      - name: Armar el sitio
+        run: cp -r sitio/* public/
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir el sitio como artefacto de esta ejecución
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  cd:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: publicar
+        uses: actions/deploy-pages@v4

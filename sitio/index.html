@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitaminas y suplementos — Farmacorp vs. Hipermaxi</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="vendor/chart.umd.js"></script>
+</head>
+<body>
+<header class="cabecera">
+  <div class="cab-texto">
+    <p class="cab-sup">Proyecto integrador · Big Data Analytics · Fabio Mavric</p>
+    <h1>Vitaminas y suplementos: Farmacorp vs. Hipermaxi</h1>
+    <p class="cab-sub" id="subtitulo">Santa Cruz · precios publicados en línea</p>
+  </div>
+  <label class="filtro">Forma de presentación
+    <select id="filtroForma" disabled><option value="">Todas</option></select>
+  </label>
+</header>
+
+<main>
+  <div id="error" class="error" hidden></div>
+
+  <section class="kpis" aria-label="Indicadores">
+    <article class="kpi">
+      <p class="kpi-nombre">K1 · Productos publicados</p>
+      <p class="kpi-valor" id="k1">—</p>
+      <p class="kpi-formula">count(distinct id_producto) por tienda · Farmacorp | Hipermaxi</p>
+      <p class="kpi-check" id="k1c"></p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-nombre">K2 · Brecha media en equivalentes</p>
+      <p class="kpi-valor" id="k2">—</p>
+      <p class="kpi-formula">media[(P<sub>Farmacorp</sub> − P<sub>Hipermaxi</sub>) / P<sub>Hipermaxi</sub>] × 100, precio de lista</p>
+      <p class="kpi-check" id="k2c"></p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-nombre">K3 · Oferta en promoción</p>
+      <p class="kpi-valor" id="k3">—</p>
+      <p class="kpi-formula">productos con precio anterior &gt; precio / total × 100 · Farmacorp | Hipermaxi</p>
+      <p class="kpi-check" id="k3c"></p>
+    </article>
+  </section>
+
+  <section class="grid2">
+    <article class="panel">
+      <h2>G1 · Precio por unidad según forma</h2>
+      <p class="nota">Mediana en Bs por unidad (tableta, cápsula, sobre…). Pasá el mouse para ver cuántos productos hay detrás.</p>
+      <div class="lienzo"><canvas id="g1"></canvas></div>
+      <p class="nota" id="g1nota"></p>
+    </article>
+    <article class="panel">
+      <h2>G2 · Precio real vs. precio estimado por el modelo</h2>
+      <p class="nota">Cada punto es un producto. Sobre la diagonal: más caro de lo que sus características hacen esperar.</p>
+      <div class="lienzo"><canvas id="g2"></canvas></div>
+    </article>
+  </section>
+
+  <section class="grid2">
+    <article class="panel">
+      <h2>Productos equivalentes en las dos tiendas</h2>
+      <p class="nota">Precio de lista en Bs. Brecha = (Farmacorp − Hipermaxi) / Hipermaxi.</p>
+      <div class="tabla-scroll"><table id="tablaPares"><thead><tr><th>Producto (Farmacorp)</th><th class="num">Farmacorp</th><th class="num">Hipermaxi</th><th class="num">Brecha</th></tr></thead><tbody></tbody></table></div>
+    </article>
+    <article class="panel">
+      <h2>Predicciones: Farmacorp más cara que su precio estimado</h2>
+      <p class="nota">Los 10 productos de Farmacorp con mayor diferencia entre su precio de lista y el estimado.</p>
+      <div class="tabla-scroll"><table id="tablaPred"><thead><tr><th>Producto</th><th class="num">Real</th><th class="num">Estimado</th><th class="num">Dif.</th></tr></thead><tbody></tbody></table></div>
+    </article>
+  </section>
+
+  <section class="grid2">
+    <article class="panel">
+      <h2>Desempeño del modelo</h2>
+      <div class="metricas" id="metricas"></div>
+      <p class="nota">Variables que más pesan en el precio estimado (SHAP, |valor| medio):</p>
+      <div class="lienzo bajo"><canvas id="g3"></canvas></div>
+    </article>
+    <article class="panel">
+      <h2>Monitoreo: lote actual vs. referencia</h2>
+      <div id="monitoreo"><p class="nota">Cargando…</p></div>
+      <p><a class="boton" href="monitoreo.html" target="_blank" rel="noopener">Ver el informe completo de Evidently</a></p>
+    </article>
+  </section>
+
+  <section class="grid2">
+    <article class="panel"><h2>Hallazgos</h2><ul id="hallazgos"></ul></article>
+    <article class="panel"><h2>Recomendaciones</h2><ul id="recomendaciones"></ul></article>
+  </section>
+
+  <section class="panel pie-datos">
+    <h2>Fuentes, periodo y límites</h2>
+    <div id="fuentes"></div>
+    <ul id="limitaciones"></ul>
+  </section>
+</main>
+<footer id="pie">Estudio académico independiente: no implica respaldo de Farmacorp ni de Hipermaxi.</footer>
+<script src="app.js"></script>
+</body>
+</html>

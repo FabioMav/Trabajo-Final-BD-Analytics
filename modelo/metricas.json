@@ -1,0 +1,33 @@
+{
+  "mae_modelo_bs": 45.26,
+  "mae_referencia_bs": 109.8,
+  "mdape_modelo_pct": 22.4,
+  "mdape_referencia_pct": 49.3,
+  "mae_validacion_por_hoja": {
+    "1": 62.73,
+    "2": 62.53,
+    "3": 62.9,
+    "5": 65.98
+  },
+  "min_samples_leaf": 2,
+  "n_entrenamiento": 348,
+  "n_prueba": 61,
+  "n_grupos": 385,
+  "predictoras": [
+    "fuente",
+    "marca",
+    "tipo",
+    "forma",
+    "cantidad_unidades",
+    "dosis_mg",
+    "dosis_ui",
+    "contenido_g",
+    "contenido_ml"
+  ],
+  "objetivo": "precio_lista_bs (se entrena con su logaritmo)",
+  "captura_entrenamiento": {
+    "farmacorp": "2026-12-01",
+    "hipermaxi": "2026-12-08"
+  },
+  "version_sklearn": "1.9.1"
+}
